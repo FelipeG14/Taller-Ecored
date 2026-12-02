@@ -169,7 +169,8 @@ git clone https://github.com/adanbeltran/ecored-oracle.git
 cd ecored-oracle
 code .
 ```
-<img width="1869" height="991" alt="image" src="https://github.com/user-attachments/assets/472ccff7-0633-47cd-9476-4b356cf70698" />
+<img width="1919" height="1007" alt="image" src="https://github.com/user-attachments/assets/f5943deb-87b2-4b4e-9876-9c7502648a24" />
+
 
 ### Paso 2.2. Identificar los archivos
 
@@ -185,6 +186,7 @@ ecored-oracle/
 ├── .gitignore
 └── .dockerignore
 ```
+<img width="291" height="306" alt="image" src="https://github.com/user-attachments/assets/70f61dbf-cf63-41e2-8002-26497889ef41" />
 
 `frontend/` contiene la interfaz; `app.py` contiene el backend; `requirements.txt` contiene las dependencias. No se requiere programar el frontend ni el backend.
 
@@ -207,6 +209,7 @@ DB_USER=ECORED
 DB_PASSWORD=REEMPLAZAR
 DB_DSN=REEMPLAZAR_CON_CADENA_TLS
 ```
+<img width="1075" height="919" alt="image" src="https://github.com/user-attachments/assets/8b1c7e0d-d11e-4545-b429-723bdca52347" />
 
 Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa la contraseña del usuario ECORED, no la de ADMIN. No publiques `.env` ni lo muestres en el video.
 
@@ -218,18 +221,22 @@ Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+<img width="1915" height="1015" alt="image" src="https://github.com/user-attachments/assets/dffc0e54-620c-4798-a074-4b1aa6c8b405" />
 
 ### Paso 4.2. Ejecutar el backend
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
+<img width="955" height="193" alt="image" src="https://github.com/user-attachments/assets/307b610e-dd55-4785-b480-d5bb692329c0" />
 
 Abre http://localhost:5000/api/estado. El resultado esperado es:
 
 ```json
 {"esquema":"ECORED","estado":"ok"}
 ```
+<img width="548" height="173" alt="image" src="https://github.com/user-attachments/assets/b279351a-16a8-45ac-b345-598141dce28e" />
+<img width="551" height="165" alt="image" src="https://github.com/user-attachments/assets/2cefd297-3065-4098-9d74-2c863232cc67" />
 
 Si falla, verifica la IP autorizada, el estado Available, la cadena TLS y las credenciales.
 
@@ -246,6 +253,8 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 
 Pulsa **Guardar empresa**.
 
+<img width="1916" height="1077" alt="image" src="https://github.com/user-attachments/assets/87e54f6f-ecf6-4507-92ee-416884b5f43f" />
+
 ### Paso 4.4. Registrar un material
 
 En Materiales registra:
@@ -260,6 +269,8 @@ En Materiales registra:
 
 Pulsa **Guardar publicación**.
 
+<img width="1916" height="1079" alt="image" src="https://github.com/user-attachments/assets/154994e1-d83d-4d8f-bded-86a740cb1ca7" />
+
 ### Paso 4.5. Verificar la información en Oracle
 
 En Database Actions, ingresa con ECORED y ejecuta:
@@ -269,6 +280,8 @@ SELECT * FROM empresas;
 SELECT * FROM materiales;
 ```
 
+<img width="1919" height="792" alt="image" src="https://github.com/user-attachments/assets/0a0f7fbf-9560-4438-8748-bf628ed0d76d" />
+
 Comprueba la relación entre ambas tablas:
 
 ```sql
@@ -276,6 +289,8 @@ SELECT e.nombre, m.tipo_material, m.cantidad, m.unidad
 FROM empresas e
 JOIN materiales m ON e.id_empresa = m.id_empresa;
 ```
+
+<img width="1919" height="830" alt="image" src="https://github.com/user-attachments/assets/20c331a8-28b7-4175-a322-2c5a4d991911" />
 
 Detén el backend con `Ctrl+C`.
 
@@ -298,6 +313,8 @@ CMD ["python", "app.py"]
 
 `FROM` selecciona Python, `WORKDIR` establece la carpeta de trabajo, `COPY` copia archivos, `RUN` instala dependencias, `EXPOSE` documenta el puerto y `CMD` inicia el backend.
 
+<img width="1908" height="662" alt="image" src="https://github.com/user-attachments/assets/50979204-b3dd-4cd4-97c5-7adf6f398af1" />
+
 ### Paso 5.2. Construir la imagen
 
 Abre Docker Desktop y ejecuta en la terminal:
@@ -306,7 +323,9 @@ Abre Docker Desktop y ejecuta en la terminal:
 docker build -t ecored-oracle:v1 .
 docker images
 ```
+<img width="873" height="298" alt="image" src="https://github.com/user-attachments/assets/4cb4882d-8657-4acf-a2a0-18fc397b5d5c" />
 
+<img width="826" height="294" alt="image" src="https://github.com/user-attachments/assets/6be83845-bd50-4e91-a706-c03a22b5f6a5" />
 En **Images** comprueba que aparezca `ecored-oracle:v1`.
 
 ### Paso 5.3. Ejecutar el contenedor
@@ -314,12 +333,15 @@ En **Images** comprueba que aparezca `ecored-oracle:v1`.
 ```powershell
 docker run -d --name ecored-container -p 127.0.0.1:8080:5000 --env-file .env ecored-oracle:v1
 ```
+<img width="1919" height="1025" alt="image" src="https://github.com/user-attachments/assets/b3c0c371-db4d-45c5-ac22-2abdcc1a07f6" />
+
 
 `-p` conecta el puerto 8080 local con el 5000 del contenedor. `--env-file` proporciona las variables de conexión sin incorporarlas a la imagen. En Docker Desktop selecciona **Containers** y comprueba el estado del contenedor.
 
 ### Paso 5.4. Probar la aplicación
 
 Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los registros existentes y registra otra empresa y otro material. Verifica los nuevos datos en Oracle con las consultas del paso 4.5.
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/6cb634f5-47f6-4b86-8b94-911f08dddb97" />
 
 ### Paso 5.5. Comprobar la persistencia de los datos
 
@@ -327,8 +349,10 @@ Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los regist
 docker stop ecored-container
 docker start ecored-container
 ```
+<img width="1919" height="1059" alt="image" src="https://github.com/user-attachments/assets/c78ce810-75ff-41d7-8dd8-bfed1cb5935d" />
 
 Vuelve a abrir http://localhost:8080 y comprueba que los registros continúan disponibles.
+<img width="1919" height="1078" alt="image" src="https://github.com/user-attachments/assets/0fd9ed2b-0762-438e-8d82-e079947600ec" />
 
 ## Reto y entregable
 
