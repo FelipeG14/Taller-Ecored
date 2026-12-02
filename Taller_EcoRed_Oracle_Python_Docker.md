@@ -169,6 +169,7 @@ git clone https://github.com/adanbeltran/ecored-oracle.git
 cd ecored-oracle
 code .
 ```
+<img width="1869" height="991" alt="image" src="https://github.com/user-attachments/assets/472ccff7-0633-47cd-9476-4b356cf70698" />
 
 ### Paso 2.2. Identificar los archivos
 
